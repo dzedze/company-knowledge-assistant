@@ -28,5 +28,3 @@ deploying-ai-env
 *.sqlite
 *.jsonl
 *.htm
-
-# data/*
