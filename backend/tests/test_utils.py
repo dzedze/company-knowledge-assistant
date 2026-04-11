@@ -3,9 +3,15 @@ import utils
 
 
 @pytest.mark.asyncio
-async def test_get_vectorstore_creates_store_with_expected_config(monkeypatch):
-    expected_connection = "postgresql://test-user:test-pass@localhost:5432/testdb"
-    monkeypatch.setattr(utils, "PG_CONNECTION_STRING", expected_connection)
+async def test_get_vectorstore_creates_store_with_expected_config(
+    monkeypatch,
+):
+    expected_connection = (
+        "postgresql://test-user:test-pass@localhost:5432/testdb"
+    )
+    monkeypatch.setattr(
+        utils, "PG_CONNECTION_STRING", expected_connection
+    )
 
     captured = {}
 
@@ -28,15 +34,28 @@ async def test_get_vectorstore_creates_store_with_expected_config(monkeypatch):
 
     monkeypatch.setattr(utils, "OpenAIEmbeddings", FakeEmbeddings)
     monkeypatch.setattr(utils, "PGEngine", FakePGEngine)
-    monkeypatch.setattr(utils, "AsyncPGVectorStore", FakeVectorStore)
+    monkeypatch.setattr(
+        utils, "AsyncPGVectorStore", FakeVectorStore
+    )
 
     result = await utils.get_vectorstore()
 
     assert result == "fake-vectorstore"
     assert captured["embedding_model"] == "text-embedding-3-small"
     assert captured["connection_string"] == expected_connection
-    assert captured["create_kwargs"]["embeddings"] is captured["embeddings_instance"]
+    assert (
+        captured["create_kwargs"]["embeddings"]
+        is captured["embeddings_instance"]
+    )
     assert captured["create_kwargs"]["engine"] == "fake-engine"
-    assert captured["create_kwargs"]["table_name"] == "cka_langchain_pg_embeddings"
-    assert captured["create_kwargs"]["metadata_json_column"] == "langchain_metadata"
-    assert captured["create_kwargs"]["metadata_columns"] == ["category"]
+    assert (
+        captured["create_kwargs"]["table_name"]
+        == "cka_langchain_pg_embeddings"
+    )
+    assert (
+        captured["create_kwargs"]["metadata_json_column"]
+        == "langchain_metadata"
+    )
+    assert captured["create_kwargs"]["metadata_columns"] == [
+        "category"
+    ]

@@ -3,22 +3,27 @@ repos:
     rev: 24.3.0
     hooks:
       - id: black
-        args: [--target-version, py312]
+        args: [--config, backend/pyproject.toml, --target-version, py312]
+        files: ^backend/.*\.py$
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.4.1
     hooks:
       - id: ruff
-        args: [--fix]
+        args: [--fix, --config, backend/pyproject.toml]
+        files: ^backend/.*\.py$
 
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.9.0
     hooks:
       - id: mypy
+        args: [--config-file, backend/pyproject.toml]
         additional_dependencies: ["types-requests"]
+        files: ^backend/.*\.py$
 
   - repo: https://github.com/PyCQA/bandit
     rev: 1.7.8
     hooks:
       - id: bandit
-        args: ["-c", "pyproject.toml"]  # use pyproject.toml for config
+        args: ["-c", "backend/pyproject.toml"]
+        files: ^backend/.*\.py$
