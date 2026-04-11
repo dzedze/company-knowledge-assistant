@@ -44,7 +44,7 @@ async def test_get_vectorstore_creates_store_with_expected_config(
     assert captured["embedding_model"] == "text-embedding-3-small"
     assert captured["connection_string"] == expected_connection
     assert (
-        captured["create_kwargs"]["embeddings"]
+        captured["create_kwargs"]["embedding_service"]
         is captured["embeddings_instance"]
     )
     assert captured["create_kwargs"]["engine"] == "fake-engine"
