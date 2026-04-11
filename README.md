@@ -42,3 +42,9 @@ If pre-commit passes locally, CI should be much less likely to fail.
 - Install development and test dependencies.
 - Install pre-commit hooks once after cloning.
 - Run pre-commit on all files before opening a pull request.
+
+```bash
+psql -h 127.0.0.1 -p 5432 -U postgres -d postgres -c "CREATE DATABASE company_knowledge_assistant;"
+
+psql -h 127.0.0.1 -p 5432 -U postgres -d company_knowledge_assistant -f init-db/init.sql
+```

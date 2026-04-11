@@ -6,9 +6,16 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "langchain>=1.2.15",
+    "langchain-classic>=1.0.3",
+    "langchain-community>=0.4.1",
     "langchain-openai>=1.1.12",
     "langchain-postgres>=0.0.17",
+    "langchain-text-splitters>=1.1.1",
+    "markdown>=3.10.2",
+    "pymupdf>=1.24.0",
+    "pytesseract>=0.3.13",
     "python-dotenv>=1.2.2",
+    "unstructured[docx,image,pdf]>=0.16.0",
 ]
 
 [project.optional-dependencies]
@@ -17,6 +24,7 @@ dev = [
     "ruff",
     "mypy",
     "bandit",
+    "pre-commit",
     "types-requests",
 ]
 

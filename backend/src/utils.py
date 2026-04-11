@@ -1,9 +1,7 @@
-import os
 from langchain_openai import OpenAIEmbeddings
 from langchain_postgres.v2.engine import PGEngine
 from langchain_postgres.v2.vectorstores import AsyncPGVectorStore
-
-PG_CONNECTION_STRING = os.getenv("PG_CONNECTION_STRING")
+from config import PG_CONNECTION_STRING
 
 
 async def get_vectorstore() -> AsyncPGVectorStore:
