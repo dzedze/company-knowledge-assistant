@@ -1,0 +1,32 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.deepeval_telemetry.txt
+.DS_Store
+**/.deepeval/*
+.coverage
+
+# Virtual environments
+.venv
+# uv.lock
+deploying-ai-env
+.env
+
+# Secrets
+*.secrets
+*.secrets_*
+
+
+# Logs
+*.log
+
+# documents
+*.sqlite
+*.jsonl
+*.htm
+
+# data/*
