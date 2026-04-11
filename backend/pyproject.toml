@@ -31,6 +31,7 @@ dev = [
 test = [
     "pytest>=8.4.0",
     "pytest-asyncio>=1.0.0",
+    "pytest-cov>=5.0.0"
 ]
 
 [tool.ruff]
@@ -54,3 +55,8 @@ skips = ["B101"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 asyncio_mode = "auto"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.5.1",
+]
